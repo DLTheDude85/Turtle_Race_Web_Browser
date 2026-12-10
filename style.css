@@ -1,0 +1,85 @@
+/* Turtle Race styles. Colours live in the :root variables, so the whole page can be re-themed from one place. */
+/* Same look as the other pages on the site (dark blue, blue/pink gradient title). */
+:root {
+  --bg: #0b1220; --card: #131c31; --line: #24304d; --text: #e8eefc; --muted: #93a0bd;
+  --accent: #4f8cff; --pink: #ff6b9a; --good: #2ea44f; --bad: #e5484d;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0; padding: 18px 10px calc(26px + env(safe-area-inset-bottom)); min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+  background: radial-gradient(1200px 600px at 50% -10%, #1b2a55 0%, transparent 60%), linear-gradient(180deg, #0b1220, #0e1730);
+  touch-action: manipulation;
+}
+[hidden] { display: none !important; }
+.app { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+header { text-align: center; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: 1px; line-height: 1.1;
+  background: linear-gradient(90deg, #4f8cff, #ff6b9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+
+/* Back button (same as the games). */
+.back-nav { width: 100%; max-width: 980px; margin: 0 auto 6px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.back-link:hover { border-color: var(--accent); }
+.back-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Cards / panels */
+.panel { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.panel h2 { margin: 0 0 10px; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: baseline; }
+.races { font-size: .85rem; color: var(--muted); font-weight: 500; }
+.lbl { font-size: .85rem; color: var(--muted); margin: 8px 0 4px; display: block; }
+input[type=text] { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #0d1526; color: var(--text); padding: 0 12px; font: inherit; }
+input[type=text]:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.note { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
+
+/* Turtle color picker: one round swatch per color */
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sw { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; padding: 0; }
+.sw[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* List of picks (name + color chip + remove) */
+.picks { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.picks li { display: inline-flex; align-items: center; gap: 6px; background: #0d1526; border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 10px; font-size: .9rem; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); flex: none; }
+.picks button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; min-width: 28px; min-height: 28px; border-radius: 50%; }
+.picks button:hover { color: var(--bad); }
+
+/* The track */
+.board-wrap { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #f5f0e6; }
+canvas { display: block; width: 100%; height: auto; }
+
+/* Buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.btn.alt { background: #1c2744; border: 1px solid var(--line); color: var(--text); }
+.btn.full { width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.opts { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: .9rem; }
+select { min-height: 40px; margin-left: 6px; border-radius: 10px; border: 1px solid var(--line); background: #0d1526; color: var(--text); font: inherit; padding: 0 8px; }
+
+/* Scoreboard rows */
+.score-list { display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: 22px 78px 1fr 34px; gap: 8px; align-items: center; }
+.row .nm { font-weight: 700; font-size: .95rem; }
+.row .bar { height: 18px; border-radius: 6px; background: #0d1526; overflow: hidden; position: relative; }
+.row .bar i { display: block; height: 100%; border-radius: 6px; border: 1px solid rgba(255,255,255,.45); transition: width .4s; }
+.row .n { text-align: right; font-weight: 800; }
+.row .who { grid-column: 2 / 5; margin-top: -4px; font-size: .78rem; color: var(--muted); }
+.row.lead .nm::after { content: " \2605"; color: #ffd24a; }
+.hint-text { color: var(--muted); font-size: .85rem; margin: 0; text-align: center; }
+
+/* End-of-session pop-up */
+.modal { position: fixed; inset: 0; background: rgba(5,8,16,.8); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.card { width: min(94vw, 460px); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; }
+.card h2 { margin: 0 0 10px; }
+.champ { display: inline-block; margin: 6px 4px; padding: 8px 18px; border-radius: 10px; font-weight: 800; font-size: 1.2rem; border: 2px solid #fff3; }
+.prize { margin: 10px 0 14px; font-size: 1.5rem; font-weight: 800; }
+.small { color: var(--muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) { .row .bar i { transition: none; } }
+@media (min-width: 900px) { #pickPanel { max-width: 560px; } }

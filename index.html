@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Files in this folder: index.html (structure, this file) · style.css (looks) · script.js (behaviour). Keep them together. -->
+<!-- Turtle Race (browser version): a classroom motivation tool. Everyone picks a turtle, the turtles race again and again, and the scoreboard shows who is winning. -->
+<!-- PRIVACY: nothing is saved. No cookies, no localStorage, no server. Names live only in this open tab and vanish when it is closed or refreshed. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turtle Race | DevinLeeTech</title>
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="Turtle Race: a classroom motivation tool. Pick a turtle, watch the races, and see whose turtle wins the most.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070b14">
+</head>
+<body>
+<!-- BACK BUTTON: change the href below to your project page when it exists (for example "../../project-turtle-race.html").
+     "../../" = up two folders, so right now it goes to the Projects page. -->
+<nav class="back-nav"><a class="back-link" href="../../projects.html">&larr; Back to Projects</a></nav>
+
+<div class="app">
+  <header>
+    <h1>Turtle Race</h1>
+    <p class="sub">Pick a turtle. Watch the races. Most wins takes the prize!</p>
+  </header>
+
+  <!-- STEP 1: who is guessing what. Names are typed in here and only kept in this tab. -->
+  <section class="panel" id="pickPanel">
+    <h2>Who picks which turtle?</h2>
+    <form id="pickForm" autocomplete="off">
+      <label class="lbl" for="nameInput">Nickname or first name</label>
+      <input id="nameInput" type="text" maxlength="14" placeholder="e.g. Sam" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <div class="lbl">Turtle</div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Choose a turtle color"></div>
+      <button class="btn" type="submit">Add pick</button>
+    </form>
+    <ul class="picks" id="picks" aria-live="polite"></ul>
+    <p class="note">Use nicknames or first names only. Nothing is saved: close or refresh this page and everything starts fresh.</p>
+  </section>
+
+  <!-- The race track (drawn by script.js on the canvas). -->
+  <div class="board-wrap">
+    <canvas id="board" width="960" height="540" role="img" aria-label="Turtles racing across the screen toward a checkered finish line"></canvas>
+  </div>
+
+  <div class="btns">
+    <button class="btn" id="startBtn">Start racing</button>
+    <button class="btn alt" id="pauseBtn" disabled>Pause</button>
+    <button class="btn alt" id="nextBtn" disabled>Next race</button>
+    <button class="btn alt" id="endBtn" disabled>End session</button>
+  </div>
+
+  <div class="opts">
+    <label>Race length
+      <select id="lenSel">
+        <option value="10">Short (10s)</option>
+        <option value="20" selected>Normal (20s)</option>
+        <option value="40">Long (40s)</option>
+      </select>
+    </label>
+    <label>Turtles
+      <select id="countSel">
+        <option value="6">6</option>
+        <option value="8" selected>8</option>
+        <option value="9">9</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- SCOREBOARD: wins per turtle, with the people who picked it (filled in by script.js). -->
+  <section class="panel">
+    <h2>Scoreboard <span class="races" id="raceCount">Races: 0</span></h2>
+    <div id="board2" class="score-list"></div>
+    <button class="btn alt full" id="resetBtn">Reset scores</button>
+  </section>
+
+  <p class="hint-text">Keys: Space = pause, N = next race, E = end session.</p>
+</div>
+
+<!-- END-OF-SESSION RESULTS (hidden until "End session"). -->
+<div class="modal" id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">Session results</h2>
+    <div id="mBody"></div>
+    <div class="btns">
+      <button class="btn" id="keepBtn">Keep racing</button>
+      <button class="btn alt" id="freshBtn">Start fresh</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
